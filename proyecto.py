@@ -393,9 +393,8 @@ with st.sidebar:
 # ============================================================================
 st.title("🔥 Ciclo combinado Brayton–Rankine con HRSG")
 st.caption(
-    "Proyecto final del curso e Termodinámica II realizado por Sebastián Chacón, Daniel Leiva y Valentina Velásquez"
-    "Ingeniería Mecánica- Universidad de Costa Rica"
-    "II Semestre, 2026"
+    "Proyecto final del curso e Termodinámica II realizado por Sebastián Chacón, Daniel Leiva y Valentina Velásquez \n Ingeniería Mecánica- Universidad de Costa Rica \n
+    II Semestre, 2026"
 )
 
 try:
