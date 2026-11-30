@@ -393,8 +393,9 @@ with st.sidebar:
 # ============================================================================
 st.title("🔥 Ciclo combinado Brayton–Rankine con HRSG")
 st.caption(
-    "Aire como fluido de trabajo del lado de gases · agua/vapor con CoolProp · "
-    "bomba con v·ΔP/η · acople por balance de energía en el HRSG."
+    "Proyecto final del curso e Termodinámica II realizado por Sebastián Chacón, Daniel Leiva y Valentina Velásquez
+    Ingeniería Mecánica- Universidad de Costa Rica
+    II Semestre, 2026"
 )
 
 try:
@@ -418,7 +419,7 @@ p = r["pot"]
 W_total = p["W_B"] + p["W_R"]
 
 c = st.columns(6)
-c[0].metric("Eficiencia η_cc", f"{r['eta_cc']*100:.2f} %")
+c[0].metric("Eficiencia η_cc", f"{round(r['eta_cc']*100:.2f, 2)} %")
 c[1].metric("Potencia neta", f"{W_total/1e3:.2f} MW")
 c[2].metric("Calor suministrado", f"{r['Q_in']/1e3:.2f} MW")
 c[3].metric("ṁ gas / aire", f"{r['m_g']:.2f} kg/s")
