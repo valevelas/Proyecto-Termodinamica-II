@@ -393,9 +393,9 @@ with st.sidebar:
 # ============================================================================
 st.title("🔥 Ciclo combinado Brayton–Rankine con HRSG")
 st.caption(
-    "Proyecto final del curso e Termodinámica II realizado por Sebastián Chacón, Daniel Leiva y Valentina Velásquez
-    Ingeniería Mecánica- Universidad de Costa Rica
-    II Semestre, 2026"
+    "Proyecto final del curso e Termodinámica II realizado por Sebastián Chacón, Daniel Leiva y Valentina Velásquez"
+    "Ingeniería Mecánica- Universidad de Costa Rica"
+    "II Semestre, 2026"
 )
 
 try:
@@ -420,7 +420,7 @@ W_total = p["W_B"] + p["W_R"]
 
 c = st.columns(6)
 c[0].metric("Eficiencia η_cc", f"{round(r['eta_cc']*100:.2f, 2)} %")
-c[1].metric("Potencia neta", f"{W_total/1e3:.2f} MW")
+c[1].metric("Potencia neta", f"{round(W_total/1e3:.2f,2)} MW")
 c[2].metric("Calor suministrado", f"{r['Q_in']/1e3:.2f} MW")
 c[3].metric("ṁ gas / aire", f"{r['m_g']:.2f} kg/s")
 c[4].metric("ṁ vapor", f"{r['m_v']:.3f} kg/s")
