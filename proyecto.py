@@ -528,8 +528,8 @@ with tab_ts:
 
     st.markdown("Se presentan los siguientes gráficos donde: ")
     st.markdown("""
-        - La línea discontinua representa un proceso con irreversibilidades (η < 1)
-        - La línea continua corresponde a un proceso isentrópico
+        - La línea discontinua de colores representa un proceso con irreversibilidades (η < 1)
+        - La línea discontinua gris es 
         - Los estados se encuentran numerados
         """)
    
