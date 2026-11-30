@@ -392,9 +392,8 @@ with st.sidebar:
 # 5. CÁLCULO
 # ============================================================================
 st.title("🔥 Ciclo combinado Brayton–Rankine con HRSG")
-st.caption(
-   st.caption("Proyecto final del curso de Termodinámica II realizado por Sebastián Chacón, Daniel Leiva y Valentina Velásquez\n\nIngeniería Mecánica - Universidad de Costa Rica\n\nII Semestre, 2026")
-)
+st.caption("Proyecto final del curso de Termodinámica II realizado por Sebastián Chacón, Daniel Leiva y Valentina Velásquez\n\nIngeniería Mecánica - Universidad de Costa Rica\n\nII Semestre, 2026")
+
 
 try:
     r = ciclo_combinado(
@@ -417,12 +416,12 @@ p = r["pot"]
 W_total = p["W_B"] + p["W_R"]
 
 c = st.columns(6)
-c[0].metric("Eficiencia η_cc", f"{r['eta_cc']*100:.2f} %")
-c[1].metric("Potencia neta", f"{W_total/1e3:.2f} MW")
-c[2].metric("Calor suministrado", f"{r['Q_in']/1e3:.2f} MW")
-c[3].metric("ṁ gas / aire", f"{r['m_g']:.2f} kg/s")
-c[4].metric("ṁ vapor", f"{r['m_v']:.2f} kg/s")
-c[5].metric("y = ṁv/ṁg", f"{r['y']:.2f}")
+c[0].metric("Eficiencia η_cc", f"{r['eta_cc']*100:.1f} %")
+c[1].metric("Potencia neta", f"{W_total/1e3:.1f} MW")
+c[2].metric("Calor suministrado", f"{r['Q_in']/1e3:.1f} MW")
+c[3].metric("ṁ gas / aire", f"{r['m_g']:.1f} kg/s")
+c[4].metric("ṁ vapor", f"{r['m_v']:.1f} kg/s")
+c[5].metric("y = ṁv/ṁg", f"{r['y']:.1f}")
 
 if r["x9"] > 1:
     st.info("A la salida de la turbina de vapor el agua está como vapor sobrecalentado "
@@ -570,7 +569,7 @@ with tab_bal:
 
 # -------------------------------- Validación --------------------------------
 with tab_val:
-    st.subheader("Validación contra Çengel, Boles y Kanoğlu (9.ª ed.)")
+    st.subheader("Validación contra Çengel (9.ª ed.)")
     st.caption(f"Criterio de aceptación: diferencia relativa ≤ {TOL} %. "
                "Esta pestaña es independiente de las barras: siempre usa los datos del libro. "
                "Confirme las respuestas del libro en su edición antes de entregar.")
