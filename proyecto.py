@@ -441,7 +441,9 @@ tab_res, tab_ts, tab_est, tab_bal, tab_val = st.tabs(
 # ------------------------------- Resultados ---------------------------------
 with tab_res:
     st.subheader("Resumen del ciclo combinado")
-    resumen = pd.DataFrame({
+    
+    # --- CAMBIO 1 y 2: Unidades incluidas en la columna Resultado y redondeo a 3 decimales ---
+    resumen_data = {
         "Indicador": [
             "Caudal de gas / aire", "Caudal de vapor", "Relación y = ṁv/ṁg",
             "Potencia neta Brayton", "Potencia neta Rankine", "Potencia neta combinada",
@@ -451,14 +453,22 @@ with tab_res:
             "Eficiencia térmica combinada η_cc",
         ],
         "Resultado": [
-            r["m_g"], r["m_v"], r["y"], p["W_B"] / 1e3, p["W_R"] / 1e3, W_total / 1e3,
-            p["Q_comb"] / 1e3, p["Q_rh"] / 1e3, r["Q_in"] / 1e3,
-            p["Q_cond"] / 1e3, p["Q_escape"] / 1e3, r["eta_cc"] * 100,
-        ],
-        "Unidad": ["kg/s", "kg/s", "kg vapor/kg gas", "MW", "MW", "MW",
-                   "MW", "MW", "MW", "MW", "MW", "%"],
-    })
-    st.dataframe(resumen.round(4), hide_index=True, width="stretch")
+            f"{r['m_g']:.3f} kg/s",
+            f"{r['m_v']:.3f} kg/s",
+            f"{r['y']:.3f} kg vap/kg gas",
+            f"{p['W_B']/1e3:.3f} MW",
+            f"{p['W_R']/1e3:.3f} MW",
+            f"{W_total/1e3:.3f} MW",
+            f"{p['Q_comb']/1e3:.3f} MW",
+            f"{p['Q_rh']/1e3:.3f} MW",
+            f"{r['Q_in']/1e3:.3f} MW",
+            f"{p['Q_cond']/1e3:.3f} MW",
+            f"{p['Q_escape']/1e3:.3f} MW",
+            f"{r['eta_cc']*100:.3f} %",
+        ]
+    }
+    resumen = pd.DataFrame(resumen_data)
+    st.dataframe(resumen, hide_index=True, width="stretch")
 
     g1, g2 = st.columns(2)
     g1.plotly_chart(figura_potencias(r), width="stretch")
@@ -467,29 +477,51 @@ with tab_res:
     col_b, col_r = st.columns(2)
     with col_b:
         st.subheader("Ciclo Brayton")
-        tb = pd.DataFrame({
+        
+        # --- CAMBIO 1 y 2 en tabla Brayton ---
+        tb_data = {
             "Variable": ["Trabajo del compresor w_c", "Trabajo de la turbina de gas w_t,g",
                          "Calor en la cámara q_in,B", "Trabajo neto w_neto,B",
                          "Eficiencia η_B", "Potencia del compresor",
                          "Potencia de la turbina de gas", "Potencia neta Brayton"],
-            "Valor": [r["w_c"], r["w_tg"], r["q_in_B"], r["w_B"], r["eta_B"] * 100,
-                      p["W_comp"] / 1e3, p["W_tg"] / 1e3, p["W_B"] / 1e3],
-            "Unidad": ["kJ/kg gas"] * 4 + ["%", "MW", "MW", "MW"],
-        })
-        st.dataframe(tb.round(4), hide_index=True, width="stretch")
+            "Resultado": [
+                f"{r['w_c']:.3f} kJ/kg gas",
+                f"{r['w_tg']:.3f} kJ/kg gas",
+                f"{r['q_in_B']:.3f} kJ/kg gas",
+                f"{r['w_B']:.3f} kJ/kg gas",
+                f"{r['eta_B']*100:.3f} %",
+                f"{p['W_comp']/1e3:.3f} MW",
+                f"{p['W_tg']/1e3:.3f} MW",
+                f"{p['W_B']/1e3:.3f} MW"
+            ]
+        }
+        tb = pd.DataFrame(tb_data)
+        st.dataframe(tb, hide_index=True, width="stretch")
+        
     with col_r:
         st.subheader("Ciclo Rankine")
-        tr = pd.DataFrame({
+        
+        # --- CAMBIO 1 y 2 en tabla Rankine ---
+        tr_data = {
             "Variable": ["Trabajo de la bomba w_b", "Trabajo de la turbina de vapor w_t,v",
                          "Calor al vapor q_in,R", "Trabajo neto w_neto,R", "Eficiencia η_R",
                          "Potencia de la bomba", "Potencia de la turbina de vapor",
                          "Potencia neta Rankine", "Calor en el HRSG", "Calor de recalentamiento"],
-            "Valor": [r["w_b"], r["w_tv"], r["q_in_R"], r["w_R"], r["eta_R"] * 100,
-                      p["W_bomba"] / 1e3, p["W_tv"] / 1e3, p["W_R"] / 1e3,
-                      p["Q_HRSG"] / 1e3, p["Q_rh"] / 1e3],
-            "Unidad": ["kJ/kg vapor"] * 4 + ["%", "MW", "MW", "MW", "MW", "MW"],
-        })
-        st.dataframe(tr.round(4), hide_index=True, width="stretch")
+            "Resultado": [
+                f"{r['w_b']:.3f} kJ/kg vap",
+                f"{r['w_tv']:.3f} kJ/kg vap",
+                f"{r['q_in_R']:.3f} kJ/kg vap",
+                f"{r['w_R']:.3f} kJ/kg vap",
+                f"{r['eta_R']*100:.3f} %",
+                f"{p['W_bomba']/1e3:.3f} MW",
+                f"{p['W_tv']/1e3:.3f} MW",
+                f"{p['W_R']/1e3:.3f} MW",
+                f"{p['Q_HRSG']/1e3:.3f} MW",
+                f"{p['Q_rh']/1e3:.3f} MW"
+            ]
+        }
+        tr = pd.DataFrame(tr_data)
+        st.dataframe(tr, hide_index=True, width="stretch")
 
 # -------------------------------- Diagramas ---------------------------------
 with tab_ts:
