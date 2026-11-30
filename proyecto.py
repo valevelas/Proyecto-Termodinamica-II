@@ -544,23 +544,42 @@ with tab_est:
 
 # --------------------------------- Balances ---------------------------------
 with tab_bal:
-    st.subheader("Comprobación de balances y pruebas adicionales")
+    # --- CAMBIO: Ecuaciones literales en lugar del texto gris ---
+    st.markdown("Se verifica que el ciclo cumple con la primera y segunda ley de la termodinámica")
+    
+    col_eq1, col_eq2 = st.columns(2)
+    with col_eq1:
+        st.markdown("**Cierre del HRSG**")
+        st.latex(r"\dot{m}_g(h_4 - h_5) = \dot{m}_v(h_8 - h_7)")
+        
+        st.markdown("**Balance global**")
+        st.latex(r"\dot{Q}_{ext} = \dot{W}_{neto} + \dot{Q}_{cond} + \dot{Q}_{escape}")
+        
+    with col_eq2:
+        st.markdown("**Balance del Rankine**")
+        st.latex(r"\dot{Q}_{HRSG} + \dot{Q}_{rh} = \dot{W}_R + \dot{Q}_{cond}")
+        
+        st.markdown("**Generación de entropía en el HRSG**")
+        st.latex(r"\dot{S}_{gen} = \dot{m}_g(s_5 - s_4) + \dot{m}_v(s_8 - s_7) \ge 0")
+
+    st.divider() # Línea divisoria visual
+
+    # --- Tabla de comprobación (con unidades incluidas y 3 decimales) ---
+    st.markdown("### Comprobación numérica")
     filas = [
-        ["Cierre del HRSG (ec. 25)", r["err_HRSG"], "kW", "≈ 0",
-         "Cumple" if abs(r["err_HRSG"]) < 1e-6 else "Revisar"],
-        ["Balance del Rankine", r["err_rankine"], "kW", "≈ 0",
-         "Cumple" if abs(r["err_rankine"]) < 1e-6 else "Revisar"],
-        ["Balance global", r["err_global"], "kW", "≈ 0",
-         "Cumple" if abs(r["err_global"]) < 1e-6 else "Revisar"],
-        ["Generación de entropía en el HRSG (ec. 32)", r["S_gen"], "kW/K", "≥ 0",
-         "Cumple" if r["S_gen"] >= 0 else "NO cumple"],
+        ["Cierre del HRSG", f"{r['err_HRSG']:.3f} kW", "≈ 0", "Cumple" if abs(r["err_HRSG"]) < 1e-6 else "Revisar"],
+        ["Balance del Rankine", f"{r['err_rankine']:.3f} kW", "≈ 0", "Cumple" if abs(r["err_rankine"]) < 1e-6 else "Revisar"],
+        ["Balance global", f"{r['err_global']:.3f} kW", "≈ 0", "Cumple" if abs(r["err_global"]) < 1e-6 else "Revisar"],
+        ["Generación de entropía en el HRSG", f"{r['S_gen']:.3f} kW/K", "≥ 0", "Cumple" if r["S_gen"] >= 0 else "NO cumple"],
     ]
+    
     if r["aplica_31"]:
         d = abs(r["eta_cc"] - r["eta_cc_31"])
-        filas.append(["|η_cc (ec. 30) − η_cc (ec. 31)|", d, "–", "≈ 0",
-                      "Cumple" if d < 1e-6 else "Revisar"])
-    st.dataframe(pd.DataFrame(filas, columns=["Prueba", "Valor", "Unidad", "Criterio", "Estado"]),
+        filas.append(["|η_cc (ec. 30) − η_cc (ec. 31)|", f"{d:.3f} –", "≈ 0", "Cumple" if d < 1e-6 else "Revisar"])
+        
+    st.dataframe(pd.DataFrame(filas, columns=["Prueba", "Valor", "Criterio", "Estado"]),
                  hide_index=True, width="stretch")
+                 
     if r["aplica_31"]:
         st.write(f"η_cc por ec. (30) = **{r['eta_cc']:.5f}**  |  por ec. (31) = **{r['eta_cc_31']:.5f}**  "
                  f"|  ε = {r['eps']:.4f}")
