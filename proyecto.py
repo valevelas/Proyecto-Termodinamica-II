@@ -419,12 +419,12 @@ p = r["pot"]
 W_total = p["W_B"] + p["W_R"]
 
 c = st.columns(6)
-c[0].metric("Eficiencia η_cc", f"{round(r['eta_cc']*100:.2f, 2)} %")
-c[1].metric("Potencia neta", f"{round(W_total/1e3:.2f,2)} MW")
+c[0].metric("Eficiencia η_cc", f"{r['eta_cc']*100:.2f} %")
+c[1].metric("Potencia neta", f"{W_total/1e3:.2f} MW")
 c[2].metric("Calor suministrado", f"{r['Q_in']/1e3:.2f} MW")
 c[3].metric("ṁ gas / aire", f"{r['m_g']:.2f} kg/s")
-c[4].metric("ṁ vapor", f"{r['m_v']:.3f} kg/s")
-c[5].metric("y = ṁv/ṁg", f"{r['y']:.4f}")
+c[4].metric("ṁ vapor", f"{r['m_v']:.2f} kg/s")
+c[5].metric("y = ṁv/ṁg", f"{r['y']:.2f}")
 
 if r["x9"] > 1:
     st.info("A la salida de la turbina de vapor el agua está como vapor sobrecalentado "
