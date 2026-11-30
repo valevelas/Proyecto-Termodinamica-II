@@ -437,6 +437,8 @@ tab_res, tab_ts, tab_est, tab_bal, tab_val = st.tabs(
 )
 
 # ------------------------------- Resultados ---------------------------------
+st.markdown("Para las condiciones establecidas, se obtienen los siguientes resultados:")
+
 with tab_res:
     st.subheader("Resumen del ciclo combinado")
     
@@ -523,9 +525,14 @@ with tab_res:
 
 # -------------------------------- Diagramas ---------------------------------
 with tab_ts:
-    st.caption("Línea discontinua = proceso con irreversibilidad (η < 1); línea continua = "
-               "isentrópico. Los estados siguen la numeración 1–9 del Cuadro 2; con "
-               "recalentamiento se agregan 8a (salida de la turbina AP) y 8b (salida del recalentador).")
+
+    st.markdown("Se presentan los siguientes gráficos donde: ")
+    st.markdown("""
+        - La línea discontinua representa un proceso con irreversibilidades (η < 1)
+        - La línea continua corresponde a un proceso isentrópico
+        - Los estados se encuentran numerados
+        """)
+   
     d1, d2 = st.columns(2)
     d1.plotly_chart(figura_brayton(r), width="stretch")
     d2.plotly_chart(figura_rankine(r), width="stretch")
@@ -589,9 +596,7 @@ with tab_bal:
 # -------------------------------- Validación --------------------------------
 with tab_val:
     st.subheader("Validación contra Çengel (9.ª ed.)")
-    st.caption(f"Criterio de aceptación: diferencia relativa ≤ {TOL} %. "
-               "Esta pestaña es independiente de las barras: siempre usa los datos del libro. "
-               "Confirme las respuestas del libro en su edición antes de entregar.")
+    st.markdown("Esta pestaña se tiene especificamente para comparar las respuestas del libro con los resultados obtenidos en este programa para validar su funcionamiento.")
 
     def comparar(pares):
         out = []
